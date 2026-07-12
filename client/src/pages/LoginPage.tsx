@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Zap, Eye, EyeOff } from 'lucide-react';
+import { Zap, Eye, EyeOff, Sparkles, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../store/authContext';
 
 export function LoginPage() {
@@ -28,79 +28,129 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4"
-         style={{ background: 'linear-gradient(135deg, hsl(222, 47%, 11%) 0%, hsl(230, 45%, 8%) 50%, hsl(240, 40%, 6%) 100%)' }}>
-      {/* Decorative blobs */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-40 -right-40 w-96 h-96 bg-brand-100 rounded-full blur-3xl" />
-        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl" />
-      </div>
-
-      <div className="w-full max-w-md relative">
-        {/* Logo */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-brand-500 to-brand-700 rounded-2xl shadow-2xl shadow-brand-900/50 mb-4">
-            <Zap className="w-8 h-8 text-white" />
+    <div className="min-h-screen flex flex-col lg:flex-row text-white">
+      
+      {/* Left Panel: Feature Showcase */}
+      <div className="lg:w-1/2 relative hidden lg:flex flex-col justify-between p-12 overflow-hidden bg-gradient-to-br from-[#5c374c] via-[#432943] to-[#181d39]">
+        {/* Subtle glow orb */}
+        <div className="absolute -bottom-40 -left-20 w-96 h-96 bg-[#2d4ec6]/40 blur-[100px] rounded-full pointer-events-none" />
+        
+        <div className="relative z-10 flex items-center gap-3">
+          <div className="w-8 h-8 rounded bg-white/10 flex items-center justify-center backdrop-blur-sm">
+            <span className="font-bold text-white text-sm">T</span>
           </div>
-          <h1 className="text-3xl font-extrabold text-gray-900">TransitOps</h1>
-          <p className="text-gray-500 text-sm mt-1">Smart Transport Operations Platform</p>
+          <span className="font-semibold text-lg tracking-tight">TransitOps</span>
         </div>
 
-        <div className="card p-8">
-          <h2 className="text-xl font-bold text-gray-900 mb-6">Sign in to your account</h2>
+        <div className="relative z-10 max-w-lg mt-20">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm mb-8 text-xs font-semibold tracking-wider text-[#e2c5d3]">
+            <Sparkles className="w-3.5 h-3.5" />
+            SMART FLEET OPERATIONS
+          </div>
+          
+          <h1 className="text-5xl font-bold leading-tight mb-6">
+            Run your fleet with clarity, control, and calm.
+          </h1>
+          
+          <p className="text-[#d8c3d0] text-lg leading-relaxed mb-12 max-w-md">
+            A unified operating system for dispatch, drivers, maintenance, fuel and finance — built for modern logistics teams that value speed and simplicity.
+          </p>
+
+          {/* Stats / Badges */}
+          <div className="grid grid-cols-3 gap-4">
+            <div className="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+              <p className="text-xl font-bold text-white mb-1">Live</p>
+              <p className="text-[10px] uppercase tracking-widest text-[#d8c3d0] font-semibold">Dispatch</p>
+            </div>
+            <div className="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+              <p className="text-xl font-bold text-white mb-1">↓ 30%</p>
+              <p className="text-[10px] uppercase tracking-widest text-[#d8c3d0] font-semibold">Idle Time</p>
+            </div>
+            <div className="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+              <p className="text-xl font-bold text-white mb-1">100%</p>
+              <p className="text-[10px] uppercase tracking-widest text-[#d8c3d0] font-semibold">Tenant Isolation</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="relative z-10 flex items-center gap-2 text-xs text-[#a3909e] mt-20">
+          <ShieldCheck className="w-4 h-4" />
+          <span>Multi-tenant • RBAC • Audit-ready</span>
+        </div>
+      </div>
+
+      {/* Right Panel: Login Form */}
+      <div className="lg:w-1/2 flex-1 flex flex-col justify-center items-center bg-[#13151f] p-6 sm:p-12">
+        <div className="w-full max-w-[400px]">
+          
+          <div className="mb-10">
+            <p className="text-[#848b9f] text-[10px] uppercase tracking-widest font-bold mb-3">Welcome Back</p>
+            <h2 className="text-3xl font-bold text-white mb-2 tracking-tight">Sign in to your workspace</h2>
+            <p className="text-sm text-[#848b9f]">
+              New here? <Link to="/register" className="text-[#c2869d] hover:text-[#e4aabf] font-medium transition-colors">Create an organization</Link>
+            </p>
+          </div>
 
           {error && (
-            <div className="mb-4 px-4 py-3 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-sm">
+            <div className="mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
               {error}
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="label">Email address</label>
+              <label className="block text-xs font-semibold text-[#848b9f] uppercase tracking-wider mb-2">Email Address</label>
               <input
                 id="email"
                 type="email"
-                className="input"
-                placeholder="you@example.com"
+                className="w-full bg-[#181a25] border border-[#2a2d3c] rounded-xl px-4 py-3 text-white placeholder:text-[#555a6d] focus:outline-none focus:border-[#c2869d] focus:ring-1 focus:ring-[#c2869d] transition-colors"
+                placeholder="you@company.com"
                 value={email}
                 onChange={e => setEmail(e.target.value)}
                 required
               />
             </div>
+            
             <div>
-              <label className="label">Password</label>
+              <div className="flex justify-between items-center mb-2">
+                <label className="block text-xs font-semibold text-[#848b9f] uppercase tracking-wider">Password</label>
+                <a href="#" className="text-xs text-[#848b9f] hover:text-white transition-colors">Forgot?</a>
+              </div>
               <div className="relative">
                 <input
                   id="password"
                   type={showPw ? 'text' : 'password'}
-                  className="input pr-10"
+                  className="w-full bg-[#181a25] border border-[#2a2d3c] rounded-xl pl-4 pr-10 py-3 text-white placeholder:text-[#555a6d] focus:outline-none focus:border-[#c2869d] focus:ring-1 focus:ring-[#c2869d] transition-colors tracking-widest"
                   placeholder="••••••••"
                   value={password}
                   onChange={e => setPassword(e.target.value)}
                   required
                 />
                 <button type="button" onClick={() => setShowPw(s => !s)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                        className="absolute right-4 top-1/2 -translate-y-1/2 text-[#555a6d] hover:text-[#848b9f] transition-colors">
                   {showPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
             </div>
-            <button type="submit" id="login-btn" className="btn-primary w-full py-3 text-base" disabled={loading}>
-              {loading ? <><div className="spinner" /> Signing in...</> : 'Sign in'}
+
+            <button type="submit" id="login-btn" 
+                    className="w-full bg-[#b88096] hover:bg-[#c98ca5] text-[#13151f] font-bold py-3 rounded-xl transition-all duration-200 mt-2 flex items-center justify-center gap-2" 
+                    disabled={loading}>
+              {loading ? <div className="w-5 h-5 border-2 border-[#13151f]/20 border-t-[#13151f] rounded-full animate-spin" /> : 'Sign in →'}
             </button>
           </form>
 
-          <p className="text-center text-sm text-gray-500 mt-6">
-            Don't have an account?{' '}
-            <Link to="/register" className="text-brand-600 hover:text-brand-300 font-medium">Create Organization</Link>
-          </p>
-        </div>
+          {/* Demo Credentials */}
+          <div className="mt-12 relative">
+            <div className="absolute inset-0 flex items-center">
+              <div className="w-full border-t border-[#2a2d3c]"></div>
+            </div>
+            <div className="relative flex justify-center text-xs">
+              <span className="px-3 bg-[#13151f] text-[#848b9f] font-semibold uppercase tracking-widest">Try a Demo Role</span>
+            </div>
+          </div>
 
-        {/* Demo credentials */}
-        <div className="mt-4 card p-4">
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Demo Credentials</p>
-          <div className="grid grid-cols-2 gap-2 text-xs">
+          <div className="mt-6 grid grid-cols-2 gap-3">
             {[
               { role: 'Fleet Manager', email: 'fleet@transitops.com' },
               { role: 'Driver', email: 'driver@transitops.com' },
@@ -109,17 +159,20 @@ export function LoginPage() {
             ].map(({ role, email: e }) => (
               <button
                 key={e}
+                type="button"
                 onClick={() => { setEmail(e); setPassword('password123'); }}
-                className="text-left px-3 py-2 bg-surface-2 hover:bg-surface-3 rounded-lg border border-gray-200 transition-colors"
+                className="text-left px-4 py-3 rounded-xl border border-[#2a2d3c] bg-[#181a25] hover:bg-[#1f2231] hover:border-[#383d50] transition-all group"
               >
-                <p className="font-medium text-gray-600">{role}</p>
-                <p className="text-gray-400 truncate">{e}</p>
+                <p className="font-semibold text-white text-xs mb-0.5 group-hover:text-[#b88096] transition-colors">{role}</p>
+                <p className="text-[10px] text-[#555a6d] truncate">{e}</p>
               </button>
             ))}
           </div>
-          <p className="text-xs text-slate-600 mt-2 text-center">Password: password123</p>
+          <p className="text-[10px] text-[#555a6d] text-center mt-4">Universal password: <span className="font-mono text-[#848b9f]">password123</span></p>
+
         </div>
       </div>
+
     </div>
   );
 }
