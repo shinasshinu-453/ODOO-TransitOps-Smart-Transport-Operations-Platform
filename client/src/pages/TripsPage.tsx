@@ -122,8 +122,8 @@ export function TripsPage() {
   const selectedVehicle = vehicles.find(v => v.id === form.vehicleId);
 
   const columns: Column<Trip>[] = [
-    { key: 'source', header: 'Route', render: t => <span>{t.source} <span className="text-slate-500">→</span> {t.destination}</span> },
-    { key: 'vehicle', header: 'Vehicle', render: t => t.vehicle ? <span className="text-sm">{t.vehicle.name}<br/><span className="font-mono text-xs text-brand-400">{t.vehicle.registrationNumber}</span></span> : '—' },
+    { key: 'source', header: 'Route', render: t => <span>{t.source} <span className="text-gray-400">→</span> {t.destination}</span> },
+    { key: 'vehicle', header: 'Vehicle', render: t => t.vehicle ? <span className="text-sm">{t.vehicle.name}<br/><span className="font-mono text-xs text-brand-600">{t.vehicle.registrationNumber}</span></span> : '—' },
     { key: 'driver', header: 'Driver', render: t => t.driver?.name || '—' },
     { key: 'cargoWeightKg', header: 'Cargo', render: t => `${t.cargoWeightKg.toLocaleString()} kg` },
     { key: 'status', header: 'Status', render: t => <StatusBadge status={t.status} /> },
@@ -137,7 +137,7 @@ export function TripsPage() {
       <div className="section-header">
         <div>
           <h1 className="section-title">Trip Management</h1>
-          <p className="text-slate-400 text-sm">{trips.length} trips</p>
+          <p className="text-gray-500 text-sm">{trips.length} trips</p>
         </div>
         {canCreate && (
           <button id="create-trip-btn" onClick={openCreate} className="btn-primary">
@@ -147,7 +147,7 @@ export function TripsPage() {
       </div>
 
       <div className="card p-4 flex gap-3 flex-wrap">
-        <Filter className="w-4 h-4 text-slate-500 self-center" />
+        <Filter className="w-4 h-4 text-gray-400 self-center" />
         <select className="select w-auto" value={statusFilter} onChange={e => setStatusFilter(e.target.value)}>
           <option value="">All Statuses</option>
           {STATUSES.map(s => <option key={s} value={s}>{s}</option>)}
@@ -214,7 +214,7 @@ export function TripsPage() {
                 ))}
               </select>
               {selectedVehicle && (
-                <p className="text-xs text-slate-500 mt-1">Max load: {selectedVehicle.maxLoadCapacityKg.toLocaleString()} kg</p>
+                <p className="text-xs text-gray-400 mt-1">Max load: {selectedVehicle.maxLoadCapacityKg.toLocaleString()} kg</p>
               )}
             </div>
             <div className="col-span-2">
@@ -253,7 +253,7 @@ export function TripsPage() {
       {/* Complete Trip Modal */}
       <Modal open={!!completeModal} onClose={() => setCompleteModal(null)} title="Complete Trip">
         <form onSubmit={handleComplete} className="space-y-4">
-          <p className="text-slate-400 text-sm">
+          <p className="text-gray-500 text-sm">
             {completeModal?.source} → {completeModal?.destination}
           </p>
           <div>

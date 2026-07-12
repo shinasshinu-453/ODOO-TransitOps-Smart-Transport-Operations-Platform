@@ -68,7 +68,7 @@ export function DataTable<T extends Record<string, unknown>>({
     <div className="space-y-4 animate-fade-in">
       {/* Search */}
       <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
         <input
           className="input pl-10"
           placeholder={searchPlaceholder}
@@ -84,7 +84,7 @@ export function DataTable<T extends Record<string, unknown>>({
               {columns.map(col => (
                 <th
                   key={col.key as string}
-                  className={cn(col.sortable ? 'cursor-pointer select-none hover:text-slate-200' : '', col.className)}
+                  className={cn(col.sortable ? 'cursor-pointer select-none hover:text-gray-900' : '', col.className)}
                   onClick={() => col.sortable && handleSort(col.key as string)}
                 >
                   <div className="flex items-center gap-1">
@@ -100,14 +100,14 @@ export function DataTable<T extends Record<string, unknown>>({
           </thead>
           <tbody>
             {loading ? (
-              <tr><td colSpan={columns.length + (actions ? 1 : 0)} className="text-center py-12 text-slate-500">
+              <tr><td colSpan={columns.length + (actions ? 1 : 0)} className="text-center py-12 text-gray-500">
                 <div className="flex items-center justify-center gap-2">
                   <div className="spinner" />
                   Loading...
                 </div>
               </td></tr>
             ) : displayed.length === 0 ? (
-              <tr><td colSpan={columns.length + (actions ? 1 : 0)} className="text-center py-12 text-slate-500">
+              <tr><td colSpan={columns.length + (actions ? 1 : 0)} className="text-center py-12 text-gray-500">
                 {emptyMessage}
               </td></tr>
             ) : (
@@ -125,7 +125,7 @@ export function DataTable<T extends Record<string, unknown>>({
           </tbody>
         </table>
       </div>
-      <p className="text-xs text-slate-500">{displayed.length} record{displayed.length !== 1 ? 's' : ''}</p>
+      <p className="text-xs text-gray-500">{displayed.length} record{displayed.length !== 1 ? 's' : ''}</p>
     </div>
   );
 }

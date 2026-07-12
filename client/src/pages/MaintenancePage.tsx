@@ -70,7 +70,7 @@ export function MaintenancePage() {
   };
 
   const columns: Column<MaintenanceLog>[] = [
-    { key: 'vehicle', header: 'Vehicle', render: l => <span>{l.vehicle?.name}<br/><span className="font-mono text-xs text-brand-400">{l.vehicle?.registrationNumber}</span></span> },
+    { key: 'vehicle', header: 'Vehicle', render: l => <span>{l.vehicle?.name}<br/><span className="font-mono text-xs text-brand-600">{l.vehicle?.registrationNumber}</span></span> },
     { key: 'description', header: 'Description', render: l => <span className="max-w-xs truncate block" title={l.description}>{l.description}</span> },
     { key: 'cost', header: 'Cost', sortable: true, render: l => formatCurrency(l.cost) },
     { key: 'status', header: 'Status', render: l => <StatusBadge status={l.status} /> },
@@ -88,7 +88,7 @@ export function MaintenancePage() {
       <div className="section-header">
         <div>
           <h1 className="section-title">Maintenance</h1>
-          <p className="text-slate-400 text-sm">{logs.length} logs • {openCount} open</p>
+          <p className="text-gray-500 text-sm">{logs.length} logs • {openCount} open</p>
         </div>
         {canEdit && (
           <button id="add-maintenance-btn" onClick={() => { setForm({ vehicleId: '', description: '', cost: 0 }); setError(''); setCreateModal(true); }} className="btn-primary">
@@ -101,11 +101,11 @@ export function MaintenancePage() {
       <div className="grid grid-cols-3 gap-4">
         {[
           { label: 'Open Issues', value: openCount, color: 'text-amber-400' },
-          { label: 'Total Maintenance Cost', value: formatCurrency(totalCost), color: 'text-slate-100' },
+          { label: 'Total Maintenance Cost', value: formatCurrency(totalCost), color: 'text-gray-900' },
           { label: 'Ongoing Cost (Open)', value: formatCurrency(openCost), color: 'text-red-400' },
         ].map(({ label, value, color }) => (
           <div key={label} className="card p-4">
-            <p className="text-xs text-slate-500 uppercase tracking-wider">{label}</p>
+            <p className="text-xs text-gray-400 uppercase tracking-wider">{label}</p>
             <p className={`text-2xl font-bold mt-1 ${color}`}>{value}</p>
           </div>
         ))}

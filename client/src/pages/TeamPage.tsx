@@ -3,6 +3,7 @@ import { useAuth } from '../store/authContext';
 import { orgsApi, authApi } from '../lib/api';
 import { DataTable, Column } from '../components/DataTable';
 import { Modal } from '../components/Modal';
+import { Users, UserPlus } from 'lucide-react';
 
 interface User extends Record<string, unknown> {
   id: string;
@@ -65,26 +66,23 @@ export function TeamPage() {
     }
   };
 
-  const roleStyles: Record<string, { bg: string, text: string, border: string }> = {
-    FLEET_MANAGER: { bg: 'rgba(239, 68, 68, 0.1)', text: '#fca5a5', border: 'rgba(239, 68, 68, 0.2)' },
-    DRIVER: { bg: 'rgba(59, 130, 246, 0.1)', text: '#93c5fd', border: 'rgba(59, 130, 246, 0.2)' },
-    SAFETY_OFFICER: { bg: 'rgba(16, 185, 129, 0.1)', text: '#6ee7b7', border: 'rgba(16, 185, 129, 0.2)' },
-    FINANCIAL_ANALYST: { bg: 'rgba(245, 158, 11, 0.1)', text: '#fcd34d', border: 'rgba(245, 158, 11, 0.2)' },
+  const roleStyles: Record<string, { bg: string, text: string }> = {
+    FLEET_MANAGER: { bg: 'bg-red-100', text: 'text-red-700' },
+    DRIVER: { bg: 'bg-blue-100', text: 'text-blue-700' },
+    SAFETY_OFFICER: { bg: 'bg-emerald-100', text: 'text-emerald-700' },
+    FINANCIAL_ANALYST: { bg: 'bg-amber-100', text: 'text-amber-700' },
   };
 
   const columns: Column<User>[] = [
-    { header: 'Name', key: 'name' },
-    { header: 'Email', key: 'email' },
+    { header: 'Name', key: 'name', render: (u) => <span className="font-medium text-gray-900">{u.name}</span> },
+    { header: 'Email', key: 'email', render: (u) => <span className="text-gray-500">{u.email}</span> },
     { 
       header: 'Role', 
       key: 'role',
       render: (u) => {
-        const style = roleStyles[u.role] || { bg: 'rgba(255,255,255,0.1)', text: '#cbd5e1', border: 'rgba(255,255,255,0.2)' };
+        const style = roleStyles[u.role] || { bg: 'bg-gray-100', text: 'text-gray-700' };
         return (
-          <span style={{ 
-            padding: '4px 8px', borderRadius: 12, fontSize: 12, fontWeight: 600,
-            background: style.bg, color: style.text, border: `1px solid ${style.border}`
-          }}>
+          <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${style.bg} ${style.text}`}>
             {u.role.replace('_', ' ')}
           </span>
         );
@@ -93,65 +91,65 @@ export function TeamPage() {
     { 
       header: 'Joined', 
       key: 'createdAt',
-      render: (u) => new Date(u.createdAt).toLocaleDateString() 
+      render: (u) => <span className="text-gray-500">{new Date(u.createdAt).toLocaleDateString()}</span>
     }
   ];
 
   return (
-    <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
+    <div className="space-y-6">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 style={{ fontSize: 24, fontWeight: 700, color: '#f1f5f9' }}>Team Management</h1>
-          <p style={{ color: '#94a3b8' }}>Manage accounts for your drivers, safety officers, and finance team.</p>
+          <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+            <Users className="w-6 h-6 text-brand-600" />
+            Team Management
+          </h1>
+          <p className="text-sm text-gray-500 mt-1">Manage accounts for your drivers, safety officers, and finance team.</p>
         </div>
         <button 
           onClick={() => { setError(''); setIsModalOpen(true); }}
-          style={{ padding: '8px 16px', background: 'linear-gradient(135deg, #3b82f6, #8b5cf6)', color: 'white', borderRadius: 8, fontWeight: 600, border: 'none', cursor: 'pointer' }}
+          className="btn-primary"
         >
-          + Add Member
+          <UserPlus className="w-4 h-4" />
+          Add Member
         </button>
       </div>
 
-      {loading ? (
-        <p style={{ color: '#94a3b8' }}>Loading team...</p>
-      ) : (
-        <DataTable data={users} columns={columns} keyField="id" />
-      )}
+      <div className="card">
+        {loading ? (
+          <div className="flex justify-center p-12">
+            <div className="spinner w-8 h-8" />
+          </div>
+        ) : (
+          <DataTable data={users} columns={columns} keyField="id" />
+        )}
+      </div>
 
       <Modal open={isModalOpen} onClose={() => setIsModalOpen(false)} title="Add Team Member">
-        <form onSubmit={handleAddUser}>
-          {error && <div style={{ background: 'rgba(239,68,68,0.1)', color: '#fca5a5', padding: '12px', borderRadius: 8, marginBottom: 16, fontSize: 14 }}>{error}</div>}
+        <form onSubmit={handleAddUser} className="space-y-5">
+          {error && (
+            <div className="p-3 rounded-lg bg-red-50 border border-red-100 text-sm text-red-600">
+              {error}
+            </div>
+          )}
           
-          <div style={{ marginBottom: 16 }}>
-            <label style={{ display: 'block', color: '#94a3b8', fontSize: 14, marginBottom: 6 }}>Full Name</label>
-            <input 
-              required value={form.name} onChange={e => setForm({ ...form, name: e.target.value })}
-              style={{ width: '100%', padding: '10px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8, color: 'white', boxSizing: 'border-box' }}
-            />
+          <div>
+            <label className="label">Full Name</label>
+            <input className="input" required value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
           </div>
           
-          <div style={{ marginBottom: 16 }}>
-            <label style={{ display: 'block', color: '#94a3b8', fontSize: 14, marginBottom: 6 }}>Email</label>
-            <input 
-              type="email" required value={form.email} onChange={e => setForm({ ...form, email: e.target.value })}
-              style={{ width: '100%', padding: '10px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8, color: 'white', boxSizing: 'border-box' }}
-            />
+          <div>
+            <label className="label">Email Address</label>
+            <input type="email" className="input" required value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} />
           </div>
 
-          <div style={{ marginBottom: 16 }}>
-            <label style={{ display: 'block', color: '#94a3b8', fontSize: 14, marginBottom: 6 }}>Password (min 6 chars)</label>
-            <input 
-              type="password" required value={form.password} onChange={e => setForm({ ...form, password: e.target.value })}
-              style={{ width: '100%', padding: '10px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8, color: 'white', boxSizing: 'border-box' }}
-            />
+          <div>
+            <label className="label">Password (min 6 chars)</label>
+            <input type="password" className="input" required value={form.password} onChange={e => setForm({ ...form, password: e.target.value })} />
           </div>
 
-          <div style={{ marginBottom: 24 }}>
-            <label style={{ display: 'block', color: '#94a3b8', fontSize: 14, marginBottom: 6 }}>Role</label>
-            <select 
-              value={form.role} onChange={e => setForm({ ...form, role: e.target.value })}
-              style={{ width: '100%', padding: '10px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8, color: 'white', boxSizing: 'border-box' }}
-            >
+          <div>
+            <label className="label">Role</label>
+            <select className="select" value={form.role} onChange={e => setForm({ ...form, role: e.target.value })}>
               <option value="DRIVER">Driver</option>
               <option value="SAFETY_OFFICER">Safety Officer</option>
               <option value="FINANCIAL_ANALYST">Financial Analyst</option>
@@ -159,9 +157,9 @@ export function TeamPage() {
             </select>
           </div>
 
-          <div style={{ display: 'flex', gap: 12 }}>
-            <button type="button" onClick={() => setIsModalOpen(false)} style={{ flex: 1, padding: '10px', background: 'transparent', color: '#94a3b8', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8, cursor: 'pointer' }}>Cancel</button>
-            <button type="submit" disabled={submitting} style={{ flex: 1, padding: '10px', background: 'linear-gradient(135deg, #3b82f6, #8b5cf6)', color: 'white', border: 'none', borderRadius: 8, cursor: submitting ? 'wait' : 'pointer' }}>
+          <div className="flex gap-3 pt-4">
+            <button type="button" onClick={() => setIsModalOpen(false)} className="btn-secondary flex-1 py-2.5">Cancel</button>
+            <button type="submit" disabled={submitting} className="btn-primary flex-1 py-2.5">
               {submitting ? 'Adding...' : 'Add Member'}
             </button>
           </div>

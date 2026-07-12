@@ -59,7 +59,7 @@ interface StatusBadgeProps {
 export function StatusBadge({ status, className }: StatusBadgeProps) {
   const variant = status as BadgeVariant;
   return (
-    <span className={cn(variantMap[variant] || 'badge bg-slate-500/20 text-slate-400', className)}>
+    <span className={cn(variantMap[variant] || 'badge bg-slate-500/20 text-gray-500', className)}>
       <span className={cn('w-1.5 h-1.5 rounded-full', dotMap[variant] || 'bg-slate-400')} />
       {labelMap[variant] || status}
     </span>

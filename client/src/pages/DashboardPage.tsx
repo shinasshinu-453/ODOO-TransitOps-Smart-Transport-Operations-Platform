@@ -48,17 +48,17 @@ export function DashboardPage() {
     <div className="space-y-8 animate-fade-in">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-extrabold text-slate-100">Fleet Dashboard</h1>
-        <p className="text-slate-400 mt-1">Real-time overview of your transport operations</p>
+        <h1 className="text-3xl font-extrabold text-gray-900">Fleet Dashboard</h1>
+        <p className="text-gray-500 mt-1">Real-time overview of your transport operations</p>
       </div>
 
       {/* Utilization Banner */}
       <div className="card-glass p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4">
         <div className="flex-1">
-          <p className="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-1">Fleet Utilization</p>
+          <p className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-1">Fleet Utilization</p>
           <div className="flex items-end gap-3">
-            <span className="text-5xl font-extrabold text-slate-100">{kpi.fleetUtilization}%</span>
-            <span className="text-slate-400 mb-1">of active fleet currently on trips</span>
+            <span className="text-5xl font-extrabold text-gray-900">{kpi.fleetUtilization}%</span>
+            <span className="text-gray-500 mb-1">of active fleet currently on trips</span>
           </div>
           <div className="mt-3 h-2 bg-surface-3 rounded-full overflow-hidden">
             <div
@@ -68,17 +68,17 @@ export function DashboardPage() {
           </div>
         </div>
         <div className="flex-shrink-0 text-right">
-          <p className="text-4xl font-bold text-brand-400">{kpi.onTripVehicles}</p>
-          <p className="text-xs text-slate-500">vehicles on trip</p>
-          <p className="text-xs text-slate-500">out of {kpi.activeVehicles} active</p>
+          <p className="text-4xl font-bold text-brand-600">{kpi.onTripVehicles}</p>
+          <p className="text-xs text-gray-400">vehicles on trip</p>
+          <p className="text-xs text-gray-400">out of {kpi.activeVehicles} active</p>
         </div>
       </div>
 
       {/* Vehicle KPIs */}
       <div>
-        <h2 className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-4">Vehicles</h2>
+        <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-4">Vehicles</h2>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <KPICard title="Total Vehicles" value={kpi.totalVehicles} icon={Truck} iconColor="text-brand-400"
+          <KPICard title="Total Vehicles" value={kpi.totalVehicles} icon={Truck} iconColor="text-brand-600"
                    subtitle={`${kpi.activeVehicles} active`} />
           <KPICard title="Available" value={kpi.availableVehicles} icon={CheckCircle} iconColor="text-emerald-400" />
           <KPICard title="On Trip" value={kpi.onTripVehicles} icon={Activity} iconColor="text-blue-400" />
@@ -88,7 +88,7 @@ export function DashboardPage() {
 
       {/* Trip & Driver KPIs */}
       <div>
-        <h2 className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-4">Operations</h2>
+        <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-4">Operations</h2>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <KPICard title="Active Trips" value={kpi.activeTrips} icon={Route} iconColor="text-blue-400"
                    subtitle="Currently dispatched" />
@@ -102,19 +102,19 @@ export function DashboardPage() {
 
       {/* Alerts Section */}
       <div>
-        <h2 className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-4">Alerts & Actions Required</h2>
+        <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-4">Alerts & Actions Required</h2>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <KPICard title="Expenses Pending" value={kpi.pendingExpenses ?? 0} icon={AlertTriangle}
-                   iconColor={(kpi.pendingExpenses ?? 0) > 0 ? 'text-yellow-400' : 'text-slate-500'}
+                   iconColor={(kpi.pendingExpenses ?? 0) > 0 ? 'text-yellow-400' : 'text-gray-400'}
                    subtitle="Need approval" />
           <KPICard title="Docs Expiring ≤30d" value={kpi.expiringDocuments ?? 0} icon={FileText}
-                   iconColor={(kpi.expiringDocuments ?? 0) > 0 ? 'text-red-400' : 'text-slate-500'}
+                   iconColor={(kpi.expiringDocuments ?? 0) > 0 ? 'text-red-400' : 'text-gray-400'}
                    subtitle="Insurance / PUC / Permit" />
           <KPICard title="Maintenance Due" value={kpi.maintenanceDue ?? 0} icon={Clock}
-                   iconColor={(kpi.maintenanceDue ?? 0) > 0 ? 'text-orange-400' : 'text-slate-500'}
+                   iconColor={(kpi.maintenanceDue ?? 0) > 0 ? 'text-orange-400' : 'text-gray-400'}
                    subtitle="Interval crossed" />
           <KPICard title="Fuel Anomalies" value={kpi.fuelAnomalies ?? 0} icon={Fuel}
-                   iconColor={(kpi.fuelAnomalies ?? 0) > 0 ? 'text-red-400' : 'text-slate-500'}
+                   iconColor={(kpi.fuelAnomalies ?? 0) > 0 ? 'text-red-400' : 'text-gray-400'}
                    subtitle=">25% deviation" />
         </div>
       </div>
@@ -122,14 +122,14 @@ export function DashboardPage() {
       {/* Depot Filter */}
       {(kpi.depots?.length ?? 0) > 0 && (
         <div className="flex items-center gap-3 flex-wrap">
-          <span className="text-xs text-slate-500 uppercase tracking-wider">Filter by Depot:</span>
+          <span className="text-xs text-gray-400 uppercase tracking-wider">Filter by Depot:</span>
           <button onClick={() => { setDepotId(''); load(); }}
-            className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors ${depotId === '' ? 'bg-brand-500 text-white' : 'bg-surface-2 text-slate-400 hover:bg-surface-3'}`}>
+            className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors ${depotId === '' ? 'bg-brand-500 text-white' : 'bg-surface-2 text-gray-500 hover:bg-surface-3'}`}>
             All Depots
           </button>
           {kpi.depots?.map(d => (
             <button key={d.id} onClick={() => { setDepotId(d.id); load(d.id); }}
-              className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors ${depotId === d.id ? 'bg-brand-500 text-white' : 'bg-surface-2 text-slate-400 hover:bg-surface-3'}`}>
+              className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors ${depotId === d.id ? 'bg-brand-500 text-white' : 'bg-surface-2 text-gray-500 hover:bg-surface-3'}`}>
               {d.name}
             </button>
           ))}
@@ -139,7 +139,7 @@ export function DashboardPage() {
       {/* Quick Stats Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="card p-5">
-          <h3 className="text-sm font-semibold text-slate-400 mb-3">Vehicle Status Breakdown</h3>
+          <h3 className="text-sm font-semibold text-gray-500 mb-3">Vehicle Status Breakdown</h3>
           <div className="space-y-2">
             {[
               { label: 'Available', value: kpi.availableVehicles, color: 'bg-emerald-500', total: kpi.totalVehicles },
@@ -148,40 +148,40 @@ export function DashboardPage() {
               { label: 'Retired', value: kpi.retiredVehicles, color: 'bg-slate-500', total: kpi.totalVehicles },
             ].map(({ label, value, color, total }) => (
               <div key={label} className="flex items-center gap-3">
-                <span className="text-xs text-slate-400 w-20 flex-shrink-0">{label}</span>
+                <span className="text-xs text-gray-500 w-20 flex-shrink-0">{label}</span>
                 <div className="flex-1 h-1.5 bg-surface-3 rounded-full overflow-hidden">
                   <div className={`h-full ${color} rounded-full`} style={{ width: `${total > 0 ? (value / total) * 100 : 0}%` }} />
                 </div>
-                <span className="text-xs font-semibold text-slate-200 w-6 text-right">{value}</span>
+                <span className="text-xs font-semibold text-gray-800 w-6 text-right">{value}</span>
               </div>
             ))}
           </div>
         </div>
 
         <div className="card p-5">
-          <h3 className="text-sm font-semibold text-slate-400 mb-3">Driver Status</h3>
+          <h3 className="text-sm font-semibold text-gray-500 mb-3">Driver Status</h3>
           <div className="flex items-center justify-center gap-8 h-24">
             <div className="text-center">
               <p className="text-3xl font-bold text-blue-400">{kpi.driversOnDuty}</p>
-              <p className="text-xs text-slate-500 mt-1">On Trip</p>
+              <p className="text-xs text-gray-400 mt-1">On Trip</p>
             </div>
             <div className="text-center">
               <p className="text-3xl font-bold text-emerald-400">{kpi.totalDrivers - kpi.driversOnDuty}</p>
-              <p className="text-xs text-slate-500 mt-1">Available/Off</p>
+              <p className="text-xs text-gray-400 mt-1">Available/Off</p>
             </div>
           </div>
         </div>
 
         <div className="card p-5">
-          <h3 className="text-sm font-semibold text-slate-400 mb-3">Trip Overview</h3>
+          <h3 className="text-sm font-semibold text-gray-500 mb-3">Trip Overview</h3>
           <div className="flex items-center justify-center gap-8 h-24">
             <div className="text-center">
-              <p className="text-3xl font-bold text-brand-400">{kpi.activeTrips}</p>
-              <p className="text-xs text-slate-500 mt-1">Active</p>
+              <p className="text-3xl font-bold text-brand-600">{kpi.activeTrips}</p>
+              <p className="text-xs text-gray-400 mt-1">Active</p>
             </div>
             <div className="text-center">
               <p className="text-3xl font-bold text-amber-400">{kpi.pendingTrips}</p>
-              <p className="text-xs text-slate-500 mt-1">Pending</p>
+              <p className="text-xs text-gray-400 mt-1">Pending</p>
             </div>
           </div>
         </div>

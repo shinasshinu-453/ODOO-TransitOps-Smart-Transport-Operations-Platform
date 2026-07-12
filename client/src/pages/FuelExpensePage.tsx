@@ -111,28 +111,28 @@ export function FuelExpensePage() {
   };
 
   const fuelCols: Column<FuelLog>[] = [
-    { key: 'vehicle', header: 'Vehicle', render: f => <span>{f.vehicle?.name}<br/><span className="font-mono text-xs text-brand-400">{f.vehicle?.registrationNumber}</span></span> },
+    { key: 'vehicle', header: 'Vehicle', render: f => <span>{f.vehicle?.name}<br/><span className="font-mono text-xs text-brand-600">{f.vehicle?.registrationNumber}</span></span> },
     { key: 'liters', header: 'Liters', sortable: true, render: f => `${f.liters.toFixed(1)} L` },
     { key: 'cost', header: 'Cost', sortable: true, render: f => formatCurrency(f.cost) },
     { key: 'date', header: 'Date', sortable: true, render: f => formatDate(f.date) },
-    { key: 'tripId', header: 'Trip', render: f => f.tripId ? <span className="font-mono text-xs text-slate-400">{f.tripId.slice(0, 8)}...</span> : '—' },
+    { key: 'tripId', header: 'Trip', render: f => f.tripId ? <span className="font-mono text-xs text-gray-500">{f.tripId.slice(0, 8)}...</span> : '—' },
   ];
 
   const expenseCols: Column<Expense>[] = [
-    { key: 'vehicle', header: 'Vehicle', render: e => <span>{e.vehicle?.name}<br/><span className="font-mono text-xs text-brand-400">{e.vehicle?.registrationNumber}</span></span> },
-    { key: 'type', header: 'Type', render: e => <span className="badge bg-surface-3 text-slate-300">{e.type}</span> },
+    { key: 'vehicle', header: 'Vehicle', render: e => <span>{e.vehicle?.name}<br/><span className="font-mono text-xs text-brand-600">{e.vehicle?.registrationNumber}</span></span> },
+    { key: 'type', header: 'Type', render: e => <span className="badge bg-surface-3 text-gray-600">{e.type}</span> },
     { key: 'amount', header: 'Amount', sortable: true, render: e => formatCurrency(e.amount) },
     { key: 'description', header: 'Description' },
     { key: 'date', header: 'Date', sortable: true, render: e => formatDate(e.date) },
   ];
 
   const opCostCols: Column<OpCost>[] = [
-    { key: 'vehicleName', header: 'Vehicle', render: o => <span>{o.vehicleName}<br/><span className="font-mono text-xs text-brand-400">{o.registrationNumber}</span></span> },
+    { key: 'vehicleName', header: 'Vehicle', render: o => <span>{o.vehicleName}<br/><span className="font-mono text-xs text-brand-600">{o.registrationNumber}</span></span> },
     { key: 'fuelCost', header: 'Fuel Cost', sortable: true, render: o => formatCurrency(o.fuelCost) },
     { key: 'maintenanceCost', header: 'Maintenance', sortable: true, render: o => formatCurrency(o.maintenanceCost) },
     {
       key: 'totalOperationalCost', header: 'Total Cost', sortable: true,
-      render: o => <span className="font-bold text-slate-100">{formatCurrency(o.totalOperationalCost)}</span>
+      render: o => <span className="font-bold text-gray-900">{formatCurrency(o.totalOperationalCost)}</span>
     },
   ];
 
@@ -147,7 +147,7 @@ export function FuelExpensePage() {
       <div className="section-header">
         <div>
           <h1 className="section-title">Fuel & Expenses</h1>
-          <p className="text-slate-400 text-sm">Track operational costs</p>
+          <p className="text-gray-500 text-sm">Track operational costs</p>
         </div>
         {canLog && (
           <div className="flex gap-2">
@@ -167,7 +167,7 @@ export function FuelExpensePage() {
           <button
             key={tab.key}
             onClick={() => setActiveTab(tab.key)}
-            className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === tab.key ? 'bg-brand-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'}`}
+            className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === tab.key ? 'bg-brand-600 text-white shadow' : 'text-gray-500 hover:text-gray-800'}`}
           >
             {tab.label}
             <span className="ml-1.5 text-xs opacity-70">({tab.count})</span>

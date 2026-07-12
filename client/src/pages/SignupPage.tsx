@@ -41,7 +41,7 @@ export function SignupPage() {
     <div className="min-h-screen flex items-center justify-center p-4"
          style={{ background: 'linear-gradient(135deg, hsl(222, 47%, 11%) 0%, hsl(230, 45%, 8%) 50%, hsl(240, 40%, 6%) 100%)' }}>
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-40 -right-40 w-96 h-96 bg-brand-600/20 rounded-full blur-3xl" />
+        <div className="absolute -top-40 -right-40 w-96 h-96 bg-brand-100 rounded-full blur-3xl" />
         <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl" />
       </div>
 
@@ -50,8 +50,8 @@ export function SignupPage() {
           <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-brand-500 to-brand-700 rounded-2xl shadow-2xl shadow-brand-900/50 mb-4">
             <Zap className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-3xl font-extrabold text-slate-100">Create Account</h1>
-          <p className="text-slate-400 text-sm mt-1">Join TransitOps</p>
+          <h1 className="text-3xl font-extrabold text-gray-900">Create Account</h1>
+          <p className="text-gray-500 text-sm mt-1">Join TransitOps</p>
         </div>
 
         <div className="card p-8">
@@ -83,9 +83,9 @@ export function SignupPage() {
               {loading ? <><div className="spinner" /> Creating...</> : 'Create Account'}
             </button>
           </form>
-          <p className="text-center text-sm text-slate-400 mt-6">
+          <p className="text-center text-sm text-gray-500 mt-6">
             Already have an account?{' '}
-            <Link to="/login" className="text-brand-400 hover:text-brand-300 font-medium">Sign in</Link>
+            <Link to="/login" className="text-brand-600 hover:text-brand-300 font-medium">Sign in</Link>
           </p>
         </div>
       </div>

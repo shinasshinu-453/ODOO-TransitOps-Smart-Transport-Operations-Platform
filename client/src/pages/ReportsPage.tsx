@@ -56,8 +56,8 @@ const CHART_COLORS = ['#6366f1', '#22d3ee', '#10b981', '#f59e0b', '#ef4444', '#a
 const CustomTooltip = ({ active, payload, label }: { active?: boolean; payload?: { name: string; value: number; color: string }[]; label?: string }) => {
   if (!active || !payload?.length) return null;
   return (
-    <div className="bg-surface-2 border border-white/10 rounded-xl p-3 shadow-2xl text-xs">
-      <p className="font-semibold text-slate-200 mb-2">{label}</p>
+    <div className="bg-surface-2 border border-gray-200 rounded-xl p-3 shadow-2xl text-xs">
+      <p className="font-semibold text-gray-800 mb-2">{label}</p>
       {payload.map(p => (
         <p key={p.name} style={{ color: p.color }}>{p.name}: <strong>{typeof p.value === 'number' && p.value > 1000 ? formatCurrency(p.value) : p.value}</strong></p>
       ))}
@@ -111,7 +111,7 @@ export function ReportsPage() {
       <div className="section-header">
         <div>
           <h1 className="section-title">Reports & Analytics</h1>
-          <p className="text-slate-400 text-sm">Performance metrics and export</p>
+          <p className="text-gray-500 text-sm">Performance metrics and export</p>
         </div>
         <button onClick={() => handleExport(tab === 'fuel' ? 'fuel-efficiency' : tab === 'utilization' ? 'utilization' : tab === 'cost' ? 'operational-cost' : 'roi')}
                 className="btn-secondary">
@@ -123,7 +123,7 @@ export function ReportsPage() {
       <div className="flex gap-1 bg-surface-2 p-1 rounded-xl w-fit flex-wrap">
         {tabs.map(t => (
           <button key={t.key} onClick={() => setTab(t.key)}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${tab === t.key ? 'bg-brand-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'}`}>
+                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${tab === t.key ? 'bg-brand-600 text-white shadow' : 'text-gray-500 hover:text-gray-800'}`}>
             {t.label}
           </button>
         ))}
@@ -137,9 +137,9 @@ export function ReportsPage() {
           {tab === 'fuel' && (
             <>
               <div className="card p-6">
-                <h2 className="text-sm font-semibold text-slate-400 mb-4">Fuel Efficiency (km/L) per Trip</h2>
+                <h2 className="text-sm font-semibold text-gray-500 mb-4">Fuel Efficiency (km/L) per Trip</h2>
                 {fuelData.length === 0 ? (
-                  <p className="text-slate-500 text-sm text-center py-8">No completed trips with fuel data yet.</p>
+                  <p className="text-gray-400 text-sm text-center py-8">No completed trips with fuel data yet.</p>
                 ) : (
                   <ResponsiveContainer width="100%" height={300}>
                     <BarChart data={fuelData.filter(d => d.fuelEfficiency != null)} margin={{ left: 0, right: 0 }}>
@@ -161,8 +161,8 @@ export function ReportsPage() {
                     { label: 'Total Trips Analyzed', value: fuelData.length },
                   ].map(({ label, value }) => (
                     <div key={label} className="card p-4">
-                      <p className="text-xs text-slate-500 uppercase">{label}</p>
-                      <p className="text-xl font-bold text-slate-100 mt-1">{value}</p>
+                      <p className="text-xs text-gray-400 uppercase">{label}</p>
+                      <p className="text-xl font-bold text-gray-900 mt-1">{value}</p>
                     </div>
                   ))}
                 </div>
@@ -174,7 +174,7 @@ export function ReportsPage() {
           {tab === 'utilization' && (
             <>
               <div className="card p-6">
-                <h2 className="text-sm font-semibold text-slate-400 mb-4">Total Distance per Vehicle (km)</h2>
+                <h2 className="text-sm font-semibold text-gray-500 mb-4">Total Distance per Vehicle (km)</h2>
                 <ResponsiveContainer width="100%" height={300}>
                   <BarChart data={utilData} margin={{ left: 0, right: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
@@ -186,7 +186,7 @@ export function ReportsPage() {
                 </ResponsiveContainer>
               </div>
               <div className="card p-6">
-                <h2 className="text-sm font-semibold text-slate-400 mb-4">Total Trips per Vehicle</h2>
+                <h2 className="text-sm font-semibold text-gray-500 mb-4">Total Trips per Vehicle</h2>
                 <ResponsiveContainer width="100%" height={200}>
                   <BarChart data={utilData}>
                     <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
@@ -204,7 +204,7 @@ export function ReportsPage() {
           {tab === 'cost' && (
             <>
               <div className="card p-6">
-                <h2 className="text-sm font-semibold text-slate-400 mb-4">Fuel vs Maintenance Cost per Vehicle</h2>
+                <h2 className="text-sm font-semibold text-gray-500 mb-4">Fuel vs Maintenance Cost per Vehicle</h2>
                 <ResponsiveContainer width="100%" height={300}>
                   <BarChart data={costData} margin={{ left: 20, right: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
@@ -224,8 +224,8 @@ export function ReportsPage() {
                   { label: 'Grand Total OpCost', value: formatCurrency(costData.reduce((s, d) => s + d.totalOperationalCost, 0)) },
                 ].map(({ label, value }) => (
                   <div key={label} className="card p-4">
-                    <p className="text-xs text-slate-500 uppercase">{label}</p>
-                    <p className="text-xl font-bold text-slate-100 mt-1">{value}</p>
+                    <p className="text-xs text-gray-400 uppercase">{label}</p>
+                    <p className="text-xl font-bold text-gray-900 mt-1">{value}</p>
                   </div>
                 ))}
               </div>
@@ -235,11 +235,11 @@ export function ReportsPage() {
           {/* ── ROI ── */}
           {tab === 'roi' && (
             <>
-              <div className="card p-4 border-brand-500/20 bg-brand-500/5 text-xs text-brand-400">
+              <div className="card p-4 border-brand-200 bg-brand-500/5 text-xs text-brand-600">
                 💡 ROI = (Revenue − Fuel − Maintenance) / Acquisition Cost × 100. Revenue is captured per trip as <strong>revenueAmount</strong>.
               </div>
               <div className="card p-6">
-                <h2 className="text-sm font-semibold text-slate-400 mb-4">ROI % per Vehicle</h2>
+                <h2 className="text-sm font-semibold text-gray-500 mb-4">ROI % per Vehicle</h2>
                 <ResponsiveContainer width="100%" height={300}>
                   <BarChart data={roiData} margin={{ left: 20, right: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
@@ -252,7 +252,7 @@ export function ReportsPage() {
                 </ResponsiveContainer>
               </div>
               <div className="card p-6">
-                <h2 className="text-sm font-semibold text-slate-400 mb-4">Revenue vs Cost</h2>
+                <h2 className="text-sm font-semibold text-gray-500 mb-4">Revenue vs Cost</h2>
                 <ResponsiveContainer width="100%" height={260}>
                   <AreaChart data={roiData} margin={{ left: 20, right: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />

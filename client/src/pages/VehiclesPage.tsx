@@ -99,7 +99,7 @@ export function VehiclesPage() {
   };
 
   const columns: Column<Vehicle>[] = [
-    { key: 'registrationNumber', header: 'Reg. No.', sortable: true, render: v => <span className="font-mono font-semibold text-brand-400">{v.registrationNumber}</span> },
+    { key: 'registrationNumber', header: 'Reg. No.', sortable: true, render: v => <span className="font-mono font-semibold text-brand-600">{v.registrationNumber}</span> },
     { key: 'name', header: 'Name', sortable: true },
     { key: 'type', header: 'Type', sortable: true },
     { key: 'status', header: 'Status', render: v => <StatusBadge status={v.status} /> },
@@ -114,7 +114,7 @@ export function VehiclesPage() {
       <div className="section-header">
         <div>
           <h1 className="section-title">Vehicle Registry</h1>
-          <p className="text-slate-400 text-sm">{vehicles.length} vehicles total</p>
+          <p className="text-gray-500 text-sm">{vehicles.length} vehicles total</p>
         </div>
         {canEdit && (
           <button id="add-vehicle-btn" onClick={openCreate} className="btn-primary">
@@ -125,7 +125,7 @@ export function VehiclesPage() {
 
       {/* Filters */}
       <div className="card p-4 flex flex-wrap gap-3">
-        <Filter className="w-4 h-4 text-slate-500 self-center" />
+        <Filter className="w-4 h-4 text-gray-400 self-center" />
         <select className="select w-auto" value={filters.status} onChange={e => setFilters(f => ({ ...f, status: e.target.value }))}>
           <option value="">All Statuses</option>
           {STATUSES.map(s => <option key={s} value={s}>{s}</option>)}
@@ -150,10 +150,10 @@ export function VehiclesPage() {
           searchPlaceholder="Search by name or reg. number..."
           actions={canEdit ? (row) => (
             <>
-              <button onClick={() => openEdit(row as unknown as Vehicle)} className="btn-ghost btn-icon btn-sm text-slate-400 hover:text-brand-400">
+              <button onClick={() => openEdit(row as unknown as Vehicle)} className="btn-ghost btn-icon btn-sm text-gray-500 hover:text-brand-600">
                 <Pencil className="w-4 h-4" />
               </button>
-              <button onClick={() => setDeleteId((row as unknown as Vehicle).id)} className="btn-ghost btn-icon btn-sm text-slate-400 hover:text-red-400">
+              <button onClick={() => setDeleteId((row as unknown as Vehicle).id)} className="btn-ghost btn-icon btn-sm text-gray-500 hover:text-red-400">
                 <Trash2 className="w-4 h-4" />
               </button>
             </>
@@ -218,7 +218,7 @@ export function VehiclesPage() {
 
       {/* Delete Confirm Modal */}
       <Modal open={!!deleteId} onClose={() => setDeleteId(null)} title="Delete Vehicle">
-        <p className="text-slate-300 mb-6">Are you sure you want to delete this vehicle? This action cannot be undone.</p>
+        <p className="text-gray-600 mb-6">Are you sure you want to delete this vehicle? This action cannot be undone.</p>
         <div className="flex gap-3">
           <button onClick={handleDelete} className="btn-danger flex-1">Delete</button>
           <button onClick={() => setDeleteId(null)} className="btn-secondary flex-1">Cancel</button>

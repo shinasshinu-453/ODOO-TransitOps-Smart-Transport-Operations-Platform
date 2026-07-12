@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../store/authContext';
+import { Zap } from 'lucide-react';
+import { cn } from '../lib/utils';
+import { motion, AnimatePresence } from 'framer-motion';
 
 export function OrgSetupPage() {
   const { registerOrg } = useAuth();
@@ -13,7 +16,6 @@ export function OrgSetupPage() {
   });
 
   const set = (k: string, v: string) => setForm(f => ({ ...f, [k]: v }));
-
   const autoSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -28,7 +30,6 @@ export function OrgSetupPage() {
       if (typeof errorData === 'string') {
         setError(errorData);
       } else if (errorData && typeof errorData === 'object' && errorData.fieldErrors) {
-        // Extract the first Zod field error
         const firstField = Object.keys(errorData.fieldErrors)[0];
         const firstMsg = errorData.fieldErrors[firstField][0];
         setError(`${firstField}: ${firstMsg}`);
@@ -39,81 +40,121 @@ export function OrgSetupPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%)' }}>
-      <div style={{ width: '100%', maxWidth: 520, padding: '0 24px' }}>
-        {/* Logo */}
-        <div style={{ textAlign: 'center', marginBottom: 40 }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 12, marginBottom: 8 }}>
-            <div style={{ width: 48, height: 48, background: 'linear-gradient(135deg, #3b82f6, #8b5cf6)', borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24 }}>🚛</div>
-            <span style={{ fontSize: 28, fontWeight: 800, background: 'linear-gradient(135deg, #60a5fa, #a78bfa)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>TransitOps</span>
+    <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-md w-full space-y-8">
+        
+        {/* Header */}
+        <div className="text-center">
+          <div className="inline-flex items-center justify-center gap-2 mb-2">
+            <div className="w-10 h-10 bg-brand-600 rounded-xl flex items-center justify-center shadow-sm">
+              <Zap className="w-6 h-6 text-white fill-current" />
+            </div>
+            <span className="text-3xl font-extrabold text-gray-900 tracking-tight">TransitOps</span>
           </div>
-          <p style={{ color: '#94a3b8', fontSize: 15 }}>Create your organization account</p>
+          <p className="mt-2 text-sm text-gray-600">Create your organization account</p>
         </div>
 
-        {/* Step indicators */}
-        <div style={{ display: 'flex', justifyContent: 'center', gap: 8, marginBottom: 32 }}>
+        {/* Steps */}
+        <div className="flex justify-center items-center gap-2">
           {[1, 2].map(s => (
-            <div key={s} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <div style={{ width: 32, height: 32, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 700, background: step >= s ? 'linear-gradient(135deg, #3b82f6, #8b5cf6)' : '#1e293b', color: step >= s ? '#fff' : '#64748b', border: `2px solid ${step >= s ? '#3b82f6' : '#334155'}` }}>{s}</div>
-              {s < 2 && <div style={{ width: 40, height: 2, background: step > s ? '#3b82f6' : '#334155' }} />}
+            <div key={s} className="flex items-center gap-2">
+              <div className={cn(
+                "w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition-colors",
+                step >= s ? "bg-brand-600 text-white" : "bg-white text-gray-400 border-2 border-gray-200"
+              )}>
+                {s}
+              </div>
+              {s < 2 && (
+                <div className={cn(
+                  "w-10 h-1 transition-colors rounded-full",
+                  step > s ? "bg-brand-600" : "bg-gray-200"
+                )} />
+              )}
             </div>
           ))}
         </div>
 
-        <form onSubmit={step === 1 ? (e) => { e.preventDefault(); if (!form.orgName || !form.slug) { setError('Fill all fields'); return; } setError(''); setStep(2); } : handleSubmit}
-          style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 20, padding: 36, backdropFilter: 'blur(20px)' }}>
+        <motion.div 
+          layout
+          className="bg-white py-8 px-4 shadow sm:rounded-2xl sm:px-10 border border-gray-200"
+        >
+          <form onSubmit={step === 1 ? (e) => { e.preventDefault(); if (!form.orgName || !form.slug) { setError('Fill all fields'); return; } setError(''); setStep(2); } : handleSubmit}>
+            
+            <AnimatePresence mode="wait">
+              {error && (
+                <motion.div 
+                  initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+                  className="mb-6 p-4 rounded-xl bg-red-50 border border-red-100 text-sm text-red-600"
+                >
+                  {error}
+                </motion.div>
+              )}
+            </AnimatePresence>
 
-          {error && <div style={{ background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.3)', color: '#fca5a5', padding: '12px 16px', borderRadius: 10, marginBottom: 20, fontSize: 14 }}>{error}</div>}
-
-          {step === 1 ? (
-            <>
-              <h2 style={{ color: '#f1f5f9', fontSize: 20, fontWeight: 700, marginBottom: 24 }}>Organization Details</h2>
-              <div style={{ marginBottom: 20 }}>
-                <label style={{ color: '#94a3b8', fontSize: 13, fontWeight: 600, display: 'block', marginBottom: 8 }}>Company Name</label>
-                <input value={form.orgName} onChange={e => { set('orgName', e.target.value); set('slug', autoSlug(e.target.value)); }}
-                  placeholder="Kochi Logistics Pvt. Ltd." required
-                  style={{ width: '100%', padding: '12px 16px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 10, color: '#f1f5f9', fontSize: 15, boxSizing: 'border-box', outline: 'none' }} />
-              </div>
-              <div style={{ marginBottom: 28 }}>
-                <label style={{ color: '#94a3b8', fontSize: 13, fontWeight: 600, display: 'block', marginBottom: 8 }}>URL Slug <span style={{ color: '#64748b', fontWeight: 400 }}>(unique identifier)</span></label>
-                <input value={form.slug} onChange={e => set('slug', autoSlug(e.target.value))}
-                  placeholder="kochi-logistics" required
-                  style={{ width: '100%', padding: '12px 16px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 10, color: '#f1f5f9', fontSize: 15, boxSizing: 'border-box', outline: 'none', fontFamily: 'monospace' }} />
-                <p style={{ color: '#475569', fontSize: 12, marginTop: 6 }}>Only lowercase letters, numbers, hyphens</p>
-              </div>
-              <button type="submit" style={{ width: '100%', padding: '14px', background: 'linear-gradient(135deg, #3b82f6, #8b5cf6)', border: 'none', borderRadius: 10, color: '#fff', fontSize: 16, fontWeight: 700, cursor: 'pointer' }}>
-                Next: Admin Account →
-              </button>
-            </>
-          ) : (
-            <>
-              <h2 style={{ color: '#f1f5f9', fontSize: 20, fontWeight: 700, marginBottom: 4 }}>Fleet Manager Account</h2>
-              <p style={{ color: '#64748b', fontSize: 14, marginBottom: 24 }}>This will be the primary admin for <strong style={{ color: '#94a3b8' }}>{form.orgName}</strong></p>
-              {[
-                { key: 'name', label: 'Full Name', placeholder: 'Arjun Menon', type: 'text' },
-                { key: 'email', label: 'Work Email', placeholder: 'arjun@kochilogistics.com', type: 'email' },
-                { key: 'password', label: 'Password', placeholder: '••••••••', type: 'password' },
-                { key: 'confirmPassword', label: 'Confirm Password', placeholder: '••••••••', type: 'password' },
-              ].map(f => (
-                <div key={f.key} style={{ marginBottom: 20 }}>
-                  <label style={{ color: '#94a3b8', fontSize: 13, fontWeight: 600, display: 'block', marginBottom: 8 }}>{f.label}</label>
-                  <input value={form[f.key as keyof typeof form]} onChange={e => set(f.key, e.target.value)}
-                    type={f.type} placeholder={f.placeholder} required
-                    style={{ width: '100%', padding: '12px 16px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 10, color: '#f1f5f9', fontSize: 15, boxSizing: 'border-box', outline: 'none' }} />
+            {step === 1 ? (
+              <motion.div 
+                key="step1"
+                initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }}
+                className="space-y-6"
+              >
+                <div>
+                  <h2 className="text-lg font-bold text-gray-900">Organization Details</h2>
+                  <p className="text-sm text-gray-500 mb-4">Set up your company workspace.</p>
                 </div>
-              ))}
-              <div style={{ display: 'flex', gap: 12, marginTop: 8 }}>
-                <button type="button" onClick={() => setStep(1)} style={{ flex: 1, padding: '14px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 10, color: '#94a3b8', fontSize: 15, fontWeight: 600, cursor: 'pointer' }}>← Back</button>
-                <button type="submit" disabled={loading} style={{ flex: 2, padding: '14px', background: 'linear-gradient(135deg, #3b82f6, #8b5cf6)', border: 'none', borderRadius: 10, color: '#fff', fontSize: 16, fontWeight: 700, cursor: 'pointer', opacity: loading ? 0.7 : 1 }}>
-                  {loading ? 'Creating...' : '🚀 Create Organization'}
-                </button>
-              </div>
-            </>
-          )}
-        </form>
+                
+                <div>
+                  <label className="label">Company Name</label>
+                  <input className="input" required placeholder="Kochi Logistics Pvt. Ltd."
+                    value={form.orgName} onChange={e => { set('orgName', e.target.value); set('slug', autoSlug(e.target.value)); }} />
+                </div>
+                
+                <div>
+                  <label className="label">URL Slug <span className="text-gray-400 font-normal">(unique identifier)</span></label>
+                  <input className="input font-mono" required placeholder="kochi-logistics"
+                    value={form.slug} onChange={e => set('slug', autoSlug(e.target.value))} />
+                </div>
 
-        <p style={{ textAlign: 'center', color: '#475569', fontSize: 14, marginTop: 24 }}>
-          Already have an account? <Link to="/login" style={{ color: '#60a5fa', textDecoration: 'none', fontWeight: 600 }}>Sign in</Link>
+                <button type="submit" className="w-full btn-primary py-3">Next: Admin Account</button>
+              </motion.div>
+            ) : (
+              <motion.div 
+                key="step2"
+                initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}
+                className="space-y-6"
+              >
+                <div>
+                  <h2 className="text-lg font-bold text-gray-900">Fleet Manager Account</h2>
+                  <p className="text-sm text-gray-500 mb-4">This will be the primary admin for <strong className="text-gray-900">{form.orgName}</strong></p>
+                </div>
+
+                <div className="space-y-4">
+                  {[
+                    { key: 'name', label: 'Full Name', type: 'text', placeholder: 'Arjun Menon' },
+                    { key: 'email', label: 'Work Email', type: 'email', placeholder: 'arjun@kochilogistics.com' },
+                    { key: 'password', label: 'Password', type: 'password', placeholder: '••••••••' },
+                    { key: 'confirmPassword', label: 'Confirm Password', type: 'password', placeholder: '••••••••' },
+                  ].map(f => (
+                    <div key={f.key}>
+                      <label className="label">{f.label}</label>
+                      <input className="input" required type={f.type} placeholder={f.placeholder}
+                        value={form[f.key as keyof typeof form]} onChange={e => set(f.key, e.target.value)} />
+                    </div>
+                  ))}
+                </div>
+
+                <div className="flex gap-3 pt-2">
+                  <button type="button" onClick={() => setStep(1)} className="btn-secondary w-1/3 py-3">Back</button>
+                  <button type="submit" disabled={loading} className="btn-primary w-2/3 py-3">
+                    {loading ? 'Creating...' : 'Create Organization'}
+                  </button>
+                </div>
+              </motion.div>
+            )}
+          </form>
+        </motion.div>
+
+        <p className="text-center text-sm text-gray-500">
+          Already have an account? <Link to="/login" className="font-semibold text-brand-600 hover:text-brand-500">Sign in</Link>
         </p>
       </div>
     </div>

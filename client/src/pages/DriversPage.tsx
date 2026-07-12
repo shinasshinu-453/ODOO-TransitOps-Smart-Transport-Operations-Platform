@@ -106,7 +106,7 @@ export function DriversPage() {
 
   const columns: Column<Driver>[] = [
     { key: 'name', header: 'Name', sortable: true },
-    { key: 'licenseNumber', header: 'License No.', render: d => <span className="font-mono text-brand-400">{d.licenseNumber}</span> },
+    { key: 'licenseNumber', header: 'License No.', render: d => <span className="font-mono text-brand-600">{d.licenseNumber}</span> },
     { key: 'licenseCategory', header: 'Category' },
     {
       key: 'licenseExpiryDate', header: 'License Expiry', sortable: true,
@@ -115,7 +115,7 @@ export function DriversPage() {
         const soon = isLicenseExpiringSoon(d.licenseExpiryDate);
         return (
           <div className={cn('flex items-center gap-1.5',
-            expired ? 'text-red-400' : soon ? 'text-amber-400' : 'text-slate-200')}>
+            expired ? 'text-red-400' : soon ? 'text-amber-400' : 'text-gray-800')}>
             {(expired || soon) && <AlertTriangle className="w-3.5 h-3.5" />}
             {formatDate(d.licenseExpiryDate)}
             {expired && <span className="text-xs">(EXPIRED)</span>}
@@ -145,7 +145,7 @@ export function DriversPage() {
       <div className="section-header">
         <div>
           <h1 className="section-title">Driver Management</h1>
-          <p className="text-slate-400 text-sm">{drivers.length} drivers total</p>
+          <p className="text-gray-500 text-sm">{drivers.length} drivers total</p>
         </div>
         {canEdit && (
           <button id="add-driver-btn" onClick={openCreate} className="btn-primary">
@@ -168,7 +168,7 @@ export function DriversPage() {
           <AlertTriangle className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
           <div>
             <p className="text-sm font-semibold text-amber-400">License Expiry Alerts</p>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-gray-500 mt-0.5">
               {drivers.filter(d => isLicenseExpired(d.licenseExpiryDate)).length} driver(s) with expired licenses,{' '}
               {drivers.filter(d => isLicenseExpiringSoon(d.licenseExpiryDate)).length} expiring within 30 days.
             </p>
@@ -190,16 +190,16 @@ export function DriversPage() {
               <>
                 {canEditScore && !canEdit && (
                   <button onClick={() => { setScoreModal(d); setNewScore(d.safetyScore); }}
-                          className="btn-ghost btn-icon btn-sm text-slate-400 hover:text-amber-400" title="Edit Safety Score">
+                          className="btn-ghost btn-icon btn-sm text-gray-500 hover:text-amber-400" title="Edit Safety Score">
                     <ShieldAlert className="w-4 h-4" />
                   </button>
                 )}
                 {canEdit && (
                   <>
-                    <button onClick={() => openEdit(d)} className="btn-ghost btn-icon btn-sm text-slate-400 hover:text-brand-400">
+                    <button onClick={() => openEdit(d)} className="btn-ghost btn-icon btn-sm text-gray-500 hover:text-brand-600">
                       <Pencil className="w-4 h-4" />
                     </button>
-                    <button onClick={() => setDeleteId(d.id)} className="btn-ghost btn-icon btn-sm text-slate-400 hover:text-red-400">
+                    <button onClick={() => setDeleteId(d.id)} className="btn-ghost btn-icon btn-sm text-gray-500 hover:text-red-400">
                       <Trash2 className="w-4 h-4" />
                     </button>
                   </>
@@ -262,7 +262,7 @@ export function DriversPage() {
       {/* Safety Score Modal (Safety Officer) */}
       <Modal open={!!scoreModal} onClose={() => setScoreModal(null)} title="Edit Safety Score">
         <div className="space-y-4">
-          <p className="text-slate-300">Driver: <strong>{scoreModal?.name}</strong></p>
+          <p className="text-gray-600">Driver: <strong>{scoreModal?.name}</strong></p>
           <div>
             <label className="label">Safety Score (0–100)</label>
             <input className="input" type="number" min="0" max="100" value={newScore} onChange={e => setNewScore(parseFloat(e.target.value))} />
@@ -278,7 +278,7 @@ export function DriversPage() {
 
       {/* Delete Confirm */}
       <Modal open={!!deleteId} onClose={() => setDeleteId(null)} title="Delete Driver">
-        <p className="text-slate-300 mb-6">Are you sure? This cannot be undone.</p>
+        <p className="text-gray-600 mb-6">Are you sure? This cannot be undone.</p>
         <div className="flex gap-3">
           <button onClick={handleDelete} className="btn-danger flex-1">Delete</button>
           <button onClick={() => setDeleteId(null)} className="btn-secondary flex-1">Cancel</button>
