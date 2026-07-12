@@ -2,55 +2,102 @@
 
 ![TransitOps Banner](https://images.unsplash.com/photo-1519003722824-194d4455a60c?q=80&w=2000&auto=format&fit=crop)
 
-**TransitOps** is a comprehensive, multi-tenant B2B SaaS platform designed to digitize and streamline logistics fleet operations. It enforces hard business rules, surfaces real-time operational KPIs, and provides dedicated role-based dashboards for Fleet Managers, Drivers, Safety Officers, and Financial Analysts.
+<div align="center">
+  <p><strong>A Next-Generation, Multi-Tenant SaaS Platform for Modern Logistics Fleets.</strong></p>
+  <img alt="React" src="https://img.shields.io/badge/React-18-blue.svg">
+  <img alt="Vite" src="https://img.shields.io/badge/Vite-5-purple.svg">
+  <img alt="Node.js" src="https://img.shields.io/badge/Node.js-18+-green.svg">
+  <img alt="Prisma" src="https://img.shields.io/badge/Prisma-ORM-black.svg">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-Strict-blue.svg">
+</div>
 
 ---
 
-## ✨ Key Features
+## 📖 Overview
 
-### 🏢 Multi-Tenancy Architecture
-- Fully isolated tenant data with dedicated **Organizations** and sub-partitioned **Depots**.
-- Automatic scoping of all database operations using a customized Prisma Client extension.
-- 2-step Organizational registration wizard with invite-code support.
+**TransitOps** is a comprehensive, enterprise-ready logistics platform built to digitize, monitor, and enforce business rules across a transport fleet. Built as a **Multi-Tenant SaaS**, it allows completely separate logistics companies to operate on the same infrastructure with 100% data isolation.
+
+It moves beyond simple CRUD operations by surfacing real-time **operational KPIs**, enforcing **hard compliance rules** (like driver duty-hour limits), and providing highly specialized **Role-Based Dashboards**.
+
+---
+
+## ✨ Core Features & Capabilities
+
+### 🏢 Multi-Tenancy & Data Isolation
+- **Tenant Scoping:** Every database query is automatically intercepted and scoped to the user's `organizationId` via a custom Prisma Client Extension. Cross-tenant data leakage is structurally impossible.
+- **Organization & Depot Hierarchy:** Organizations can partition their assets across multiple geographical Depots. 
+- **Frictionless Onboarding:** 2-step organizational registration wizard with invite-code support and automatic workspace provisioning.
 
 ### 🛡️ Role-Based Access Control (RBAC) & Team Management
-- **Team Management UI**: Fleet Managers can invite and create accounts for their Drivers, Safety Officers, and Financial Analysts directly from a dedicated dashboard interface.
-Dedicated dashboard interfaces and strict API boundaries for 4 distinct roles:
-1. **Fleet Manager**: Full administrative overview, alert management (pending expenses, expiring docs, fuel anomalies), and dispatch control.
-2. **Driver**: Mobile-friendly view of current active trips, multi-stop progression timelines, and daily duty hour limits.
-3. **Safety Officer**: Driver safety compliance, license expiry countdowns, and automated suspension flagging.
-4. **Financial Analyst**: Real-time OPEX tracking, cost categorization (Fuel, Maintenance, Tolls), and top expensive vehicle metrics.
+- **Team Management UI:** Fleet Managers can invite and create accounts for their Drivers, Safety Officers, and Financial Analysts directly from a dedicated dashboard interface.
+- **Fleet Manager:** Full administrative overview, alert management (pending expenses, expiring docs, fuel anomalies), and dispatch control.
+- **Driver:** Mobile-friendly view of current active trips, multi-stop progression timelines, and daily duty hour limits (max 12 hours).
+- **Safety Officer:** Driver safety compliance, license expiry countdowns, and automated suspension flagging based on customizable thresholds.
+- **Financial Analyst:** Real-time OPEX tracking, cost categorization (Fuel, Maintenance, Tolls), and top expensive vehicle metrics.
 
-### 🛣️ Advanced Trip & Fleet Management
-- **Multi-stop Trips**: Dispatch vehicles across sequenced routes with real-time ETA vs. Actual arrival tracking.
-- **Predictive Maintenance**: Automated maintenance due flagging based on Time and Odometer intervals (e.g., Service every 10,000 km or 6 months).
-- **Compliance Enforcement**: Hard checks preventing the dispatch of retired vehicles, suspended drivers, or drivers exceeding their 12-hour daily duty limit.
-- **Proof of Delivery (PoD)**: Capture electronic signatures and delivery photos upon trip completion.
+### 🛣️ Advanced Trip & Fleet Lifecycle
+- **Multi-stop Routing:** Dispatch vehicles across sequenced routes. Tracks *Planned ETA* vs. *Actual Arrival* at every stop.
+- **Proof of Delivery (PoD):** Capture electronic signatures and delivery photos upon trip completion.
+- **Predictive Maintenance:** Automated maintenance due flagging based on Time and Odometer intervals (e.g., Service every 10,000 km or 6 months).
+- **Compliance Enforcement:** Hard checks preventing the dispatch of retired vehicles, suspended drivers, or drivers who have exceeded their daily driving limit.
 
-### ⛽ Fuel & Expense Workflows
-- **Anomaly Detection**: Intelligent flagging of fuel logs that deviate $>25\%$ from expected consumption based on vehicle efficiency types.
-- **Approval Chains**: Multi-tier expense approval workflows for costs exceeding organizational thresholds.
-- **Receipt Management**: Secure, local disk-based file uploads for compliance documents and expense receipts.
+### ⛽ Cost & Expense Workflows
+- **Fuel Anomaly Detection:** Intelligent flagging of fuel logs that deviate $>25\%$ from expected consumption based on the specific vehicle's efficiency type.
+- **Expense Approval Chains:** Multi-tier expense approval workflows for costs exceeding organizational thresholds.
+- **Document Vault:** Secure, local disk-based file uploads for compliance documents, licenses, and expense receipts.
 
 ---
 
-## 🛠️ Tech Stack
+## 🛠️ Architecture & Tech Stack
 
-### Frontend
-- **React.js 18** with **Vite** for lightning-fast HMR.
-- **TypeScript** for strict type safety.
-- **Tailwind CSS** + **shadcn/ui** inspired layout for a sleek, modern, glassmorphic UI.
-- **Lucide React** for beautiful iconography.
+The platform is split into a cleanly separated Client/Server architecture connected via REST APIs.
 
-### Backend
-- **Node.js** & **Express.js** (TypeScript).
-- **Prisma ORM** for schema-first database modeling and migrations.
-- **PostgreSQL 16** as the robust relational database.
-- **Zod** for strict runtime validation of all API inputs.
-- **JSON Web Tokens (JWT)** for secure, stateless authentication.
+### Frontend (Client)
+- **Framework:** React.js 18 with Vite for lightning-fast HMR.
+- **Language:** TypeScript for strict type safety.
+- **Styling:** Tailwind CSS with a sleek, modern, glassmorphic UI design language.
+- **Routing:** React Router DOM (v6) with Protected and Public route guards based on JWT state.
+- **State Management:** React Context API for lightweight Auth & Organization state.
 
-### Testing & Quality
-- **Vitest** + **Supertest** for comprehensive integration testing (validating strict tenant isolation and RBAC scopes).
+### Backend (Server)
+- **Framework:** Node.js & Express.js.
+- **Language:** TypeScript.
+- **Database:** PostgreSQL 16 (Relational DB).
+- **ORM:** Prisma (Schema-first modeling and migrations).
+- **Validation:** Zod for strict runtime validation of all incoming API payloads.
+- **Authentication:** JSON Web Tokens (JWT) & bcrypt for secure, stateless auth.
+- **File Storage:** Multer for local disk storage (easily swappable for AWS S3).
+
+### Testing & Quality Assurance
+- **Framework:** Vitest + Supertest.
+- **Coverage:** Comprehensive integration testing explicitly validating strict Tenant Data Isolation (proving Org A cannot read/write Org B data) and RBAC endpoint scopes.
+
+---
+
+## 📂 Project Structure
+
+```text
+transitops/
+├── client/                     # React Frontend
+│   ├── src/
+│   │   ├── components/         # Reusable UI elements (DataTable, Modal, etc.)
+│   │   ├── lib/                # API client (Axios wrapper) & utilities
+│   │   ├── pages/              # Role-specific dashboards & CRUD pages
+│   │   └── store/              # Auth context & state
+│   └── tailwind.config.js      # Custom theme & colors
+│
+├── server/                     # Node.js/Express Backend
+│   ├── prisma/
+│   │   ├── schema.prisma       # Database schema & models
+│   │   └── seed.ts             # Demo data generator
+│   ├── src/
+│   │   ├── lib/                # TenantPrisma, JWT, Storage, Audit utilities
+│   │   ├── middleware/         # Auth & RBAC validation middleware
+│   │   └── modules/            # Domain-driven routers (Auth, Vehicles, Trips, etc.)
+│   └── tests/                  # Integration test suites
+│
+└── README.md
+```
 
 ---
 
@@ -73,7 +120,7 @@ Open a terminal and navigate to the `server` directory:
 cd server
 npm install
 
-# Push the database schema
+# Push the database schema to PostgreSQL
 npx prisma db push
 
 # Seed the database with demo data (2 Organizations, Users, Vehicles, Trips)
@@ -93,33 +140,41 @@ npm install
 npm run dev
 ```
 
-The application will be available at `http://localhost:5173`.
+The application will be available at **`http://localhost:5173`**.
 
 ---
 
 ## 🔑 Demo Credentials
 
-The `npm run seed` command automatically creates demo accounts for **Kochi Logistics (Org 1)**:
+The `npm run seed` command automatically creates demo accounts for **Kochi Logistics (Org 1)**. Use these to explore the different role perspectives:
 
 | Role | Email | Password |
 |------|-------|----------|
-| **Fleet Manager** | `fleet@transitops.com` | `password123` |
+| **Fleet Manager (Admin)** | `fleet@transitops.com` | `password123` |
 | **Driver** | `driver@transitops.com` | `password123` |
 | **Safety Officer** | `safety@transitops.com` | `password123` |
 | **Finance Analyst**| `finance@transitops.com` | `password123` |
 
-*(To test strict tenant isolation, use the Org 2 Fleet Manager: `fleet2@transitops.com` / `password123`)*
+*(To test strict multi-tenant isolation, log in as the Org 2 Admin: `fleet2@transitops.com` / `password123`)*
 
 ---
 
-## 🧪 Testing
+## 🧪 Running the Test Suite
 
-To run the automated test suite (verifying Tenant Data Isolation and Role Scopes):
+To run the automated integration tests that verify Tenant Data Isolation and Role Scopes:
 
 ```bash
 cd server
 npm test
 ```
+
+---
+
+## 🔮 Future Enhancements
+- [ ] Real-time GPS vehicle tracking via WebSocket integration.
+- [ ] AWS S3 integration for scalable receipt and document storage.
+- [ ] Push notifications for drivers (PWA features).
+- [ ] Automated PDF Report Generation.
 
 ---
 *Built with modern tooling for real-world logistics scaling.*
