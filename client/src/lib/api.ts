@@ -36,6 +36,7 @@ export const orgsApi = {
   createDepot: (data: Record<string, unknown>) => API.post('/orgs/me/depots', data),
   updateDepot: (id: string, data: Record<string, unknown>) => API.patch(`/orgs/me/depots/${id}`, data),
   dashboard: (depotId?: string) => API.get('/orgs/me/dashboard', { params: depotId ? { depotId } : {} }),
+  users: () => API.get('/orgs/me/users'),
 };
 
 // ─── Dashboard ────────────────────────────────────────────────────────────────

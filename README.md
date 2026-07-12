@@ -13,7 +13,8 @@
 - Automatic scoping of all database operations using a customized Prisma Client extension.
 - 2-step Organizational registration wizard with invite-code support.
 
-### 🛡️ Role-Based Access Control (RBAC)
+### 🛡️ Role-Based Access Control (RBAC) & Team Management
+- **Team Management UI**: Fleet Managers can invite and create accounts for their Drivers, Safety Officers, and Financial Analysts directly from a dedicated dashboard interface.
 Dedicated dashboard interfaces and strict API boundaries for 4 distinct roles:
 1. **Fleet Manager**: Full administrative overview, alert management (pending expenses, expiring docs, fuel anomalies), and dispatch control.
 2. **Driver**: Mobile-friendly view of current active trips, multi-stop progression timelines, and daily duty hour limits.

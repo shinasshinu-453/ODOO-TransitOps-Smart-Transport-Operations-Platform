@@ -23,9 +23,18 @@ export function OrgSetupPage() {
     try {
       await registerOrg({ orgName: form.orgName, slug: form.slug, name: form.name, email: form.email, password: form.password });
       nav('/');
-    } catch (err: unknown) {
-      const msg = (err as { response?: { data?: { error?: string } } })?.response?.data?.error;
-      setError(typeof msg === 'string' ? msg : 'Registration failed');
+    } catch (err: any) {
+      const errorData = err?.response?.data?.error;
+      if (typeof errorData === 'string') {
+        setError(errorData);
+      } else if (errorData && typeof errorData === 'object' && errorData.fieldErrors) {
+        // Extract the first Zod field error
+        const firstField = Object.keys(errorData.fieldErrors)[0];
+        const firstMsg = errorData.fieldErrors[firstField][0];
+        setError(`${firstField}: ${firstMsg}`);
+      } else {
+        setError('Registration failed. Please check your inputs.');
+      }
     } finally { setLoading(false); }
   };
 

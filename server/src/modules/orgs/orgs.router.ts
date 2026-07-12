@@ -44,6 +44,16 @@ router.patch('/me', requireRole(['FLEET_MANAGER']), async (req: AuthRequest, res
   res.json(org);
 });
 
+// GET /orgs/me/users — Fleet Manager only
+router.get('/me/users', requireRole(['FLEET_MANAGER']), async (req: AuthRequest, res: Response): Promise<void> => {
+  const users = await prisma.user.findMany({
+    where: { organizationId: req.user!.organizationId },
+    select: { id: true, name: true, email: true, role: true, createdAt: true },
+    orderBy: { createdAt: 'desc' },
+  });
+  res.json(users);
+});
+
 // GET /orgs/me/depots
 router.get('/me/depots', async (req: AuthRequest, res: Response): Promise<void> => {
   const depots = await prisma.depot.findMany({

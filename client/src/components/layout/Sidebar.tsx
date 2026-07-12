@@ -17,6 +17,7 @@ const navItems = [
   { to: '/fuel-expense', icon: Fuel, label: 'Fuel & Expense', roles: ['FLEET_MANAGER', 'DRIVER', 'FINANCIAL_ANALYST'] },
   { to: '/reports', icon: BarChart3, label: 'Reports', roles: ['FLEET_MANAGER', 'SAFETY_OFFICER', 'FINANCIAL_ANALYST'] },
   { to: '/depots', icon: Building2, label: 'Depots', roles: ['FLEET_MANAGER'] },
+  { to: '/team', icon: Users, label: 'Team', roles: ['FLEET_MANAGER'] },
   { to: '/audit-log', icon: ClipboardList, label: 'Audit Log', roles: ['FLEET_MANAGER'] },
 ];
 

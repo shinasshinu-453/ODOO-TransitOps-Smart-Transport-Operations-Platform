@@ -15,6 +15,7 @@ import { FuelExpensePage } from './pages/FuelExpensePage';
 import { ReportsPage } from './pages/ReportsPage';
 import { DepotsPage } from './pages/DepotsPage';
 import { AuditLogPage } from './pages/AuditLogPage';
+import { TeamPage } from './pages/TeamPage';
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { isAuthenticated } = useAuth();
@@ -50,6 +51,7 @@ function AppRoutes() {
         <Route path="fuel-expense" element={<FuelExpensePage />} />
         <Route path="reports" element={<ReportsPage />} />
         <Route path="depots" element={<DepotsPage />} />
+        <Route path="team" element={<TeamPage />} />
         <Route path="audit-log" element={<AuditLogPage />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
