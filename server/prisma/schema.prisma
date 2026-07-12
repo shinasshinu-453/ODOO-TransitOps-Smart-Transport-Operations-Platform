@@ -1,0 +1,385 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Enums ───────────────────────────────────────────────────────────────────
+
+enum Role {
+  FLEET_MANAGER
+  DRIVER
+  SAFETY_OFFICER
+  FINANCIAL_ANALYST
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+enum VehicleStatus {
+  AVAILABLE
+  ON_TRIP
+  IN_SHOP
+  RETIRED
+}
+
+enum DriverStatus {
+  AVAILABLE
+  ON_TRIP
+  OFF_DUTY
+  SUSPENDED
+}
+
+enum TripStatus {
+  DRAFT
+  DISPATCHED
+  COMPLETED
+  CANCELLED
+}
+
+enum TripStopStatus {
+  PENDING
+  ARRIVED
+  DEPARTED
+}
+
+enum MaintenanceStatus {
+  OPEN
+  CLOSED
+}
+
+enum MaintenanceTriggerType {
+  ODOMETER_INTERVAL
+  TIME_INTERVAL
+}
+
+enum ExpenseType {
+  FUEL
+  TOLL
+  MAINTENANCE
+  OTHER
+}
+
+enum ExpenseApprovalStatus {
+  NOT_REQUIRED
+  PENDING_APPROVAL
+  APPROVED
+  REJECTED
+}
+
+enum VehicleDocumentType {
+  INSURANCE
+  PUC
+  PERMIT
+  FITNESS_CERTIFICATE
+}
+
+// ─── Multi-Tenancy ────────────────────────────────────────────────────────────
+
+model Organization {
+  id                       String             @id @default(cuid())
+  name                     String
+  slug                     String             @unique
+  subscriptionStatus       SubscriptionStatus @default(ACTIVE)
+  expenseApprovalThreshold Float              @default(10000)
+  maxDailyDutyHours        Float              @default(10)
+  etaDelayThresholdPct     Float              @default(20)
+  avgSpeedKmh              Float              @default(60)
+  safetyScoreThreshold     Float              @default(60)
+  createdAt                DateTime           @default(now())
+
+  users                User[]
+  vehicles             Vehicle[]
+  drivers              Driver[]
+  trips                Trip[]
+  maintenanceLogs      MaintenanceLog[]
+  fuelLogs             FuelLog[]
+  expenses             Expense[]
+  depots               Depot[]
+  auditLogs            AuditLog[]
+  vehicleDocuments     VehicleDocument[]
+  maintenanceSchedules MaintenanceSchedule[]
+  safetyScoreHistories SafetyScoreHistory[]
+}
+
+model Depot {
+  id             String       @id @default(cuid())
+  name           String
+  region         String
+  address        String       @default("")
+  createdAt      DateTime     @default(now())
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  vehicles Vehicle[]
+  drivers  Driver[]
+  users    User[]
+}
+
+// ─── Core Models ──────────────────────────────────────────────────────────────
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(DRIVER)
+  createdAt    DateTime @default(now())
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  depotId String?
+  depot   Depot?  @relation(fields: [depotId], references: [id])
+
+  driver           Driver?            @relation("UserDriver")
+  approvedExpenses Expense[]          @relation("ExpenseApprover")
+  auditLogs        AuditLog[]
+  safetyScoreEdits SafetyScoreHistory[] @relation("SafetyScoreEditor")
+}
+
+model Vehicle {
+  id                 String        @id @default(cuid())
+  registrationNumber String
+  name               String
+  type               String
+  maxLoadCapacityKg  Float
+  odometerKm         Float         @default(0)
+  acquisitionCost    Float
+  status             VehicleStatus @default(AVAILABLE)
+  region             String
+  maintenanceDueFlag Boolean       @default(false)
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  depotId String?
+  depot   Depot?  @relation(fields: [depotId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  trips                Trip[]
+  maintenanceLogs      MaintenanceLog[]
+  fuelLogs             FuelLog[]
+  expenses             Expense[]
+  documents            VehicleDocument[]
+  maintenanceSchedules MaintenanceSchedule[]
+
+  @@unique([registrationNumber, organizationId])
+}
+
+model Driver {
+  id                 String       @id @default(cuid())
+  name               String
+  licenseNumber      String
+  licenseCategory    String
+  licenseExpiryDate  DateTime
+  contactNumber      String
+  safetyScore        Float        @default(100)
+  status             DriverStatus @default(AVAILABLE)
+  dailyDutyHoursUsed Float        @default(0)
+  lastDutyResetDate  DateTime?
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  depotId String?
+  depot   Depot?  @relation(fields: [depotId], references: [id])
+
+  userId String? @unique
+  user   User?   @relation("UserDriver", fields: [userId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  trips                Trip[]
+  safetyScoreHistories SafetyScoreHistory[]
+
+  @@unique([licenseNumber, organizationId])
+}
+
+model Trip {
+  id                 String     @id @default(cuid())
+  source             String?
+  destination        String?
+  cargoWeightKg      Float
+  plannedDistanceKm  Float
+  actualDistanceKm   Float?
+  fuelConsumedLiters Float?
+  revenueAmount      Float      @default(0)
+  status             TripStatus @default(DRAFT)
+  plannedEtaHours    Float?
+  isDelayed          Boolean    @default(false)
+  podPhotoUrl        String?
+  podSigneeName      String?
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  vehicleId String
+  vehicle   Vehicle @relation(fields: [vehicleId], references: [id])
+
+  driverId String
+  driver   Driver  @relation(fields: [driverId], references: [id])
+
+  dispatchedAt DateTime?
+  completedAt  DateTime?
+  cancelledAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  fuelLogs FuelLog[]
+  stops    TripStop[]
+}
+
+model TripStop {
+  id             String         @id @default(cuid())
+  sequenceOrder  Int
+  location       String
+  plannedArrival DateTime?
+  actualArrival  DateTime?
+  status         TripStopStatus @default(PENDING)
+
+  tripId String
+  trip   Trip   @relation(fields: [tripId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model MaintenanceLog {
+  id          String            @id @default(cuid())
+  description String
+  cost        Float
+  status      MaintenanceStatus @default(OPEN)
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  vehicleId String
+  vehicle   Vehicle @relation(fields: [vehicleId], references: [id])
+
+  openedAt  DateTime  @default(now())
+  closedAt  DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model FuelLog {
+  id             String   @id @default(cuid())
+  liters         Float
+  cost           Float
+  date           DateTime @default(now())
+  isAnomaly      Boolean  @default(false)
+  expectedLiters Float?
+  receiptUrl     String?
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  vehicleId String
+  vehicle   Vehicle @relation(fields: [vehicleId], references: [id])
+
+  tripId String?
+  trip   Trip?   @relation(fields: [tripId], references: [id])
+
+  createdAt DateTime @default(now())
+}
+
+model Expense {
+  id             String                @id @default(cuid())
+  type           ExpenseType
+  amount         Float
+  description    String
+  date           DateTime              @default(now())
+  approvalStatus ExpenseApprovalStatus @default(NOT_REQUIRED)
+  receiptUrl     String?
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  vehicleId String
+  vehicle   Vehicle @relation(fields: [vehicleId], references: [id])
+
+  approvedByUserId String?
+  approvedBy       User?   @relation("ExpenseApprover", fields: [approvedByUserId], references: [id])
+
+  createdAt DateTime @default(now())
+}
+
+// ─── Feature Models ───────────────────────────────────────────────────────────
+
+model VehicleDocument {
+  id             String              @id @default(cuid())
+  type           VehicleDocumentType
+  documentNumber String
+  expiryDate     DateTime
+  fileUrl        String?
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  vehicleId String
+  vehicle   Vehicle @relation(fields: [vehicleId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model MaintenanceSchedule {
+  id                  String                 @id @default(cuid())
+  triggerType         MaintenanceTriggerType
+  intervalKm          Float?
+  intervalDays        Int?
+  lastServiceOdometer Float?
+  lastServiceDate     DateTime?
+  isDue               Boolean                @default(false)
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  vehicleId String
+  vehicle   Vehicle @relation(fields: [vehicleId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model SafetyScoreHistory {
+  id          String   @id @default(cuid())
+  score       Float
+  changedAt   DateTime @default(now())
+  reason      String   @default("")
+
+  organizationId    String
+  organization      Organization @relation(fields: [organizationId], references: [id])
+
+  driverId String
+  driver   Driver @relation(fields: [driverId], references: [id])
+
+  changedByUserId String
+  changedBy       User   @relation("SafetyScoreEditor", fields: [changedByUserId], references: [id])
+}
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  entityType  String
+  entityId    String
+  action      String
+  beforeState Json?
+  afterState  Json?
+  createdAt   DateTime @default(now())
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+}
